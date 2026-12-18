@@ -1,193 +1,316 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daferchi Estudio | Tecnología de Seguridad</title>
-    <style>
-        /* --- VARIABLES Y RESET --- */
-        :root {
-            --panda-orange: #FF5733;
-            --tech-grey: #1a1a1a;
-            --text-white: #f0f0f0;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        
-        body {
-            background-color: #000; /* Fondo negro para el 3D detrás */
-            overflow: hidden;
-            height: 100vh;
-            width: 100vw;
-        }
-
-        /* --- EL CONTENEDOR DE LA CORTINA (Dividido en 2 paneles) --- */
-        #cortina {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 9999;
-            pointer-events: none; /* Permite clics en el 3D cuando se abra */
-        }
-
-        /* PANEL IZQUIERDO Y DERECHO */
-        .panel {
-            position: absolute;
-            top: 0;
-            width: 50%;
-            height: 100%;
-            background-color: var(--tech-grey);
-            /* Fondo de código sutil */
-            background-image: linear-gradient(rgba(26, 26, 26, 0.95), rgba(26, 26, 26, 0.95)),
-                              url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=2070&auto=format&fit=crop');
-            background-size: cover;
-            transition: transform 1.5s cubic-bezier(0.77, 0, 0.175, 1);
-            display: flex;
-            align-items: center;
-            pointer-events: auto; /* Bloquea clics mientras está cerrado */
-        }
-
-        .panel-left {
-            left: 0;
-            justify-content: flex-end; /* Alinea contenido al centro */
-            border-right: 1px solid #333;
-        }
-
-        .panel-right {
-            right: 0;
-            justify-content: flex-start; /* Alinea contenido al centro */
-            border-left: 1px solid #333;
-        }
-
-        /* ESTADO ABIERTO */
-        #cortina.abierta .panel-left { transform: translateX(-100%); }
-        #cortina.abierta .panel-right { transform: translateX(100%); }
-
-        /* --- CONTENIDO CENTRAL (Logo y Texto) --- */
-        /* Usamos un contenedor absoluto centrado que desaparecerá al abrir */
-        #contenido-centro {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 10000;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            transition: opacity 0.5s ease;
-            pointer-events: auto;
-        }
-
-        #cortina.abierta #contenido-centro {
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        /* TUS ESTILOS ORIGINALES */
-        .logo-container {
-            width: 120px;
-            height: 120px;
-            border: 3px solid var(--panda-orange);
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 2rem;
-            box-shadow: 0 0 20px rgba(255, 87, 51, 0.2);
-            background: var(--tech-grey); /* Para tapar la línea de unión */
-        }
-
-        .logo-icon { font-size: 3rem; font-weight: bold; color: var(--panda-orange); }
-
-        h1 {
-            font-size: 3.5rem;
-            text-transform: uppercase;
-            letter-spacing: 5px;
-            margin-bottom: 0.5rem;
-            background: linear-gradient(to right, #fff, #ccc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            white-space: nowrap; /* Evita que se parta el texto */
-        }
-
-        h2 {
-            font-size: 1.2rem; font-weight: 300; color: var(--panda-orange);
-            text-transform: uppercase; letter-spacing: 3px; margin-bottom: 3rem;
-        }
-
-        /* BARRA DE CARGA */
-        .loader-container {
-            width: 300px; height: 4px; background: #333; border-radius: 2px;
-            overflow: hidden; position: relative; margin-bottom: 20px;
-        }
-        .loader-bar {
-            width: 50%; height: 100%; background: var(--panda-orange); position: absolute;
-            animation: loading 2s infinite ease-in-out; box-shadow: 0 0 10px var(--panda-orange);
-        }
-        @keyframes loading { 0% { left: -50%; } 100% { left: 100%; } }
-
-        .status-text { font-size: 0.8rem; color: #888; font-family: 'Courier New', Courier, monospace; margin-bottom: 30px;}
-
-        /* BOTÓN DE INGRESO */
-        .btn-ingresar {
-            padding: 12px 30px;
-            background: transparent;
-            color: var(--panda-orange);
-            border: 2px solid var(--panda-orange);
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-        .btn-ingresar:hover {
-            background: var(--panda-orange);
-            color: white;
-            box-shadow: 0 0 15px rgba(255, 87, 51, 0.6);
-        }
-
-        @media (max-width: 600px) {
-            h1 { font-size: 2rem; }
-            .logo-container { width: 80px; height: 80px; }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>David Chingaté | Desarrollador Full-Stack · Controller & Automatización · 2D/3D</title>
+  <meta name="description" content="Portafolio y hojas de vida de David Fernando Chingaté López: Desarrollo Full-Stack (Python/Django, React, Kotlin), Control Operativo/Financiero con Python y Producción 2D/3D, Motion y Audio." />
+  <meta property="og:title" content="David Chingaté — Daferchi Studio" />
+  <meta property="og:description" content="Full-Stack (Python/Django · React · Kotlin) · Controller Financiero & Datos · Artista 2D/3D, Motion & Audio. Modalidad 100% Remota." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://daferchi.com/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles.css" />
 </head>
 <body>
-
-    <div id="cortina">
-        <div class="panel panel-left"></div>
-        <div class="panel panel-right"></div>
-        
-        <div id="contenido-centro">
-            <div class="logo-container">
-                <div class="logo-icon">D</div>
-            </div>
-
-            <h1>DAFERCHI</h1>
-            <h2>Estudio de Tecnología</h2>
-
-            <div class="loader-container">
-                <div class="loader-bar"></div>
-            </div>
-            <p class="status-text">> SISTEMA ONLINE. ESPERANDO ACCESO...</p>
-
-            <button class="btn-ingresar" onclick="abrirPuertas()">ACCEDER AL LABORATORIO</button>
-        </div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-mark">D</span>
+        <span class="brand-text">DAFERCHI</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav class="nav" id="mainNav">
+        <a href="#perfiles">Perfiles</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#trayectoria">Trayectoria</a>
+        <a href="#formacion">Formación</a>
+        <a href="#contacto" class="nav-cta">Contacto</a>
+      </nav>
     </div>
+  </header>
 
-    <div id="root"></div>
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Bogotá, Colombia · Disponibilidad 100% Remota</div>
+          <h1>David Fernando Chingaté López</h1>
+          <p class="hero-lead">
+            Construyo plataformas web y móviles de extremo a extremo, automatizo análisis financieros y operativos en Python y produzco experiencias 2D/3D, Motion Graphics y diseño sonoro.
+          </p>
+          <div class="hero-actions">
+            <a href="#perfiles" class="btn btn-primary">Explorar mis 3 perfiles</a>
+            <a href="https://wa.me/573112423855" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Escribir por WhatsApp</a>
+            <a href="https://www.linkedin.com/in/david-f-chingat%C3%A9-l%C3%B3pez-504855383/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn ↗</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Resumen rápido">
+          <div class="hero-card-label">Perfil profesional en cifras reales</div>
+          <ul class="metric-list">
+            <li>
+              <span class="metric-value">4+ años</span>
+              <span class="metric-desc">Controller Operativo y Financiero (Contrato UNP · Vigil)</span>
+            </li>
+            <li>
+              <span class="metric-value">6 años</span>
+              <span class="metric-desc">Dirección multimedia, diseño y AR en vivo (EnergyKids)</span>
+            </li>
+            <li>
+              <span class="metric-value">End-to-End</span>
+              <span class="metric-desc">Plataforma Fulgens: Django REST + React + Android Kotlin</span>
+            </li>
+            <li>
+              <span class="metric-value">Certiport</span>
+              <span class="metric-desc">VFX &amp; Motion Graphics (After Effects) + Rigging 3D</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
 
-    <script>
-        function abrirPuertas() {
-            // Agrega la clase que separa los paneles
-            document.getElementById('cortina').classList.add('abierta');
-            // Opcional: Reproducir sonido de puerta mecánica aquí
-        }
-    </script>
+    <section id="perfiles" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Tres puertas, un mismo profesional</span>
+          <h2>Elige el perfil que estás buscando</h2>
+          <p class="section-sub">Selecciona un enfoque para ver el stack específico, el proyecto clave y descargar la hoja de vida dedicada.</p>
+        </div>
 
-    <script type="module" src="/src/main.jsx"></script>
+        <div class="profile-tabs" role="tablist" aria-label="Perfiles profesionales">
+          <button class="tab-btn is-active" role="tab" aria-selected="true" data-profile="fullstack" id="tab-fullstack">
+            Full-Stack &amp; Automatización
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-profile="controller" id="tab-controller">
+            Controller &amp; Datos (Python)
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-profile="creative" id="tab-creative">
+            2D/3D, Motion &amp; Audio
+          </button>
+        </div>
 
+        <div class="profile-panel" id="profilePanel" role="tabpanel" aria-live="polite" data-accent="fullstack">
+          <div class="panel-top">
+            <div>
+              <span class="panel-badge" id="panelBadge">Perfil 01 · Software &amp; Automatización</span>
+              <h3 id="panelTitle">Desarrollador Full-Stack (Python / Django · React · Android) &amp; Automatización</h3>
+            </div>
+            <a href="cv/CV_David_Chingate_FullStack_Automatizacion.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="panelCvLink">
+              Descargar CV en PDF ↓
+            </a>
+          </div>
+
+          <p class="panel-summary" id="panelSummary"></p>
+
+          <div class="panel-columns">
+            <div class="panel-box">
+              <h4>Proyecto / Experiencia Estrella</h4>
+              <div class="highlight-title" id="panelHighlightTitle"></div>
+              <ul class="bullet-list" id="panelBullets"></ul>
+            </div>
+            <div class="panel-box">
+              <h4>Stack y Competencias Clave</h4>
+              <div class="chip-grid" id="panelChips"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Trabajo Real</span>
+          <h2>Proyectos Destacados</h2>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card project-featured">
+            <div class="project-meta">
+              <span class="tag tag-cyan">2025 – 2026 · Arquitectura End-to-End</span>
+              <span class="tag">Full-Stack + Mobile + Geoespacial</span>
+            </div>
+            <h3>Fulgens — Plataforma Integral de Control Operativo, Monitoreo y Turnos</h3>
+            <p>
+              Sistema diseñado y construido de extremo a extremo para digitalizar operaciones de seguridad privada, control de desplazamientos, mallas masivas de turnos y reportería ejecutiva.
+            </p>
+            <ul class="bullet-list">
+              <li><strong>Backend API:</strong> Python, Django 4.2, Django REST Framework, PostgreSQL, autenticación sesión/CSRF, rate limiting (<code>django-ratelimit</code>), cifrado de campos sensibles y telemetría MQTT.</li>
+              <li><strong>Frontend Web:</strong> React 19, Vite, Deck.gl y MapLibre GL para trayectorias GeoJSON, geocercas poligonales/circulares y carga masiva desde Excel (<code>xlsx</code>).</li>
+              <li><strong>App Android Nativa:</strong> Kotlin, Jetpack Compose (Material 3), arquitectura offline-first con Room y WorkManager, Retrofit, geolocalización, TensorFlow Lite y biometría.</li>
+              <li><strong>Infraestructura y Analítica:</strong> Docker / Docker Compose, Gunicorn, Nginx y generación automatizada de informes ejecutivos en Python (<code>openpyxl</code>, <code>matplotlib</code>, <code>python-docx</code>).</li>
+            </ul>
+          </article>
+
+          <article class="project-card">
+            <div class="project-meta">
+              <span class="tag tag-amber">2016 – 2026 · Multimedia &amp; I+D</span>
+              <span class="tag">2D/3D · Motion · Audio</span>
+            </div>
+            <h3>Estudio Daferchi — Producción Audiovisual, Rigging &amp; Prototipos I+D</h3>
+            <p>
+              Trayectoria en dirección multimedia, experiencias interactivas con Realidad Aumentada en vivo, composición sonora y exploración técnica para producción 2D/3D.
+            </p>
+            <ul class="bullet-list">
+              <li><strong>Producción en vivo y AR:</strong> Diseño e implementación de eventos virtuales en vivo con Realidad Aumentada en tiempo real y producción audiovisual (EnergyKids, 6 años).</li>
+              <li><strong>2D/3D y Postproducción:</strong> Animación, VFX y motion graphics en Adobe After Effects (Certiport), Blender (AutoRigPro), Maya, ZBrush, Toon Boom Harmony y Unity.</li>
+              <li><strong>Música y Diseño Sonoro:</strong> Composición, notación y diseño de SFX para piezas audiovisuales en Bitwig Studio, MuseScore 4 e IK Multimedia.</li>
+              <li><strong>Prototipos I+D en desarrollo:</strong> Exploración experimental en Python (Blender API) para flujos 2D Cutout → Grease Pencil v3 (<em>Blendermony</em>), retopología asistida e IA generativa.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="trayectoria" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Experiencia Laboral</span>
+          <h2>Trayectoria Comprobada</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-date">Abril 2022 – Actualidad</div>
+            <div class="timeline-body">
+              <h3>Controller Operativo y Financiero (Contrato UNP)</h3>
+              <div class="timeline-org">Vigilancia Guajira Ltda. (Vigil) · Bogotá, Colombia</div>
+              <ul class="bullet-list">
+                <li>Conciliación quincenal y mensual de nómina operativa frente a facturación, validando días laborados, descansos acumulados, relación 1/6 de relevantes y novedades contractuales UNP.</li>
+                <li>Modelación financiera (Estados de Resultados y Flujos de Caja), control de utilidades, actas de pago y facturación de Unión Temporal.</li>
+                <li>Control integral de viáticos, anticipos y auditoría de inventarios críticos (armamento, celulares, chalecos y líneas).</li>
+                <li>Automatización en Python de análisis de novedades de puestos y reportes estadísticos ejecutivos.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-date">Marzo 2016 – Diciembre 2021</div>
+            <div class="timeline-body">
+              <h3>Diseñador Multimedia y Productor de Experiencias Digitales</h3>
+              <div class="timeline-org">EnergyKids · Bogotá, Colombia</div>
+              <ul class="bullet-list">
+                <li>Diseño e implementación de formato de eventos virtuales en vivo integrando elementos de Realidad Aumentada en tiempo real y streaming.</li>
+                <li>Dirección creativa, identidad visual, motion graphics y producción de contenido digital para campañas y eventos.</li>
+                <li>Diseño conceptual y fabricación de escenografías, utilería y personajes para experiencias en vivo.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="formacion" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Educación y Certificaciones</span>
+          <h2>Formación Continua</h2>
+        </div>
+
+        <div class="edu-grid">
+          <div class="edu-card">
+            <span class="edu-period">Ago 2025 – En curso</span>
+            <h3>Ingeniería Multimedia</h3>
+            <p>Universidad Nacional Abierta y a Distancia (UNAD)</p>
+          </div>
+          <div class="edu-card">
+            <span class="edu-period">Jun 2024 – Nov 2024</span>
+            <h3>Diplomado en Desarrollo de Aplicaciones Móviles – Nivel Avanzado</h3>
+            <p>Universidad Nacional de Colombia (Cód. Hermes: 7R9NK5C4QKBUV)</p>
+          </div>
+          <div class="edu-card">
+            <span class="edu-period">Oct 2024 – Nov 2024</span>
+            <h3>Visual Effects &amp; Motion Graphics (After Effects)</h3>
+            <p>Certiport — Certificación Oficial</p>
+          </div>
+          <div class="edu-card">
+            <span class="edu-period">May 2025 – Ago 2025</span>
+            <h3>Animación 3D y Rigging</h3>
+            <p>ANDAP</p>
+          </div>
+          <div class="edu-card">
+            <span class="edu-period">Sep 2023 – En curso</span>
+            <h3>Tecnólogo en Animación 3D</h3>
+            <p>Servicio Nacional de Aprendizaje (SENA)</p>
+          </div>
+          <div class="edu-card">
+            <span class="edu-period">May 2021 – Dic 2021</span>
+            <h3>Diplomado en Desarrollo de Software (Énfasis Móvil)</h3>
+            <p>Universidad Sergio Arboleda</p>
+          </div>
+          <div class="edu-card">
+            <span class="edu-period">Ene 2012 – Ago 2015 · Graduado</span>
+            <h3>Tecnólogo en Organización de Eventos</h3>
+            <p>Servicio Nacional de Aprendizaje (SENA)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cvs" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Descarga Directa (Formato ATS)</span>
+          <h2>Hojas de Vida en PDF</h2>
+        </div>
+
+        <div class="cv-grid">
+          <a class="cv-card" href="cv/CV_David_Chingate_FullStack_Automatizacion.pdf" target="_blank" rel="noopener noreferrer">
+            <span class="cv-tag tag-cyan">Perfil Tech</span>
+            <h3>Full-Stack &amp; Automatización</h3>
+            <p>Python, Django REST, React, Kotlin/Android y plataforma Fulgens.</p>
+            <span class="cv-link">Abrir PDF ↓</span>
+          </a>
+          <a class="cv-card" href="cv/CV_David_Chingate_Controller_Datos_Python.pdf" target="_blank" rel="noopener noreferrer">
+            <span class="cv-tag tag-emerald">Perfil Finanzas &amp; Datos</span>
+            <h3>Controller &amp; Datos (Python)</h3>
+            <p>4+ años en nómina, facturación, estados financieros y automatización.</p>
+            <span class="cv-link">Abrir PDF ↓</span>
+          </a>
+          <a class="cv-card" href="cv/CV_David_Chingate_3D_Motion_TechnicalArtist.pdf" target="_blank" rel="noopener noreferrer">
+            <span class="cv-tag tag-amber">Perfil Audiovisual</span>
+            <h3>2D/3D, Motion &amp; Audio</h3>
+            <p>After Effects Certiport, Blender/Maya, AR en vivo, audio y prototipos Python.</p>
+            <span class="cv-link">Abrir PDF ↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section section-alt">
+      <div class="container contact-box">
+        <div>
+          <span class="section-kicker">Contacto Directo</span>
+          <h2>Hablemos sobre tu equipo o proyecto</h2>
+          <p class="section-sub">Disponible para contratación remota (tiempo completo o contrato por proyecto) en Colombia y LATAM.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:davidfernandoch@gmail.com" class="contact-pill">
+            <span class="contact-label">Correo</span>
+            <strong>davidfernandoch@gmail.com</strong>
+          </a>
+          <a href="https://wa.me/573112423855" target="_blank" rel="noopener noreferrer" class="contact-pill">
+            <span class="contact-label">WhatsApp / Teléfono</span>
+            <strong>+57 311 242 3855</strong>
+          </a>
+          <a href="https://www.linkedin.com/in/david-f-chingat%C3%A9-l%C3%B3pez-504855383/" target="_blank" rel="noopener noreferrer" class="contact-pill">
+            <span class="contact-label">LinkedIn</span>
+            <strong>David F. Chingaté López ↗</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 David Fernando Chingaté López · Daferchi Studio</span>
+      <span>Bogotá, Colombia · Trabajo 100% Remoto</span>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>
