@@ -24,6 +24,7 @@
       <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
       <nav class="nav" id="mainNav">
         <a href="#perfiles">Perfiles</a>
+        <a href="#fulgens">Caso Fulgens</a>
         <a href="#proyectos">Proyectos</a>
         <a href="#trayectoria">Trayectoria</a>
         <a href="#formacion">Formación</a>
@@ -42,9 +43,9 @@
             Construyo plataformas web y móviles de extremo a extremo, automatizo análisis financieros y operativos en Python y produzco experiencias 2D/3D, Motion Graphics y diseño sonoro.
           </p>
           <div class="hero-actions">
-            <a href="#perfiles" class="btn btn-primary">Explorar mis 3 perfiles</a>
-            <a href="https://wa.me/573112423855" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Escribir por WhatsApp</a>
-            <a href="https://www.linkedin.com/in/david-f-chingat%C3%A9-l%C3%B3pez-504855383/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn ↗</a>
+            <a href="#fulgens" class="btn btn-primary">Ver caso Fulgens (capturas)</a>
+            <a href="#perfiles" class="btn btn-secondary">Explorar mis 3 perfiles</a>
+            <a href="https://wa.me/573112423855" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">WhatsApp ↗</a>
           </div>
         </div>
         <aside class="hero-card" aria-label="Resumen rápido">
@@ -127,24 +128,140 @@
         </div>
 
         <div class="projects-grid">
-          <article class="project-card project-featured">
-            <div class="project-meta">
-              <span class="tag tag-cyan">2025 – 2026 · Arquitectura End-to-End</span>
-              <span class="tag">Full-Stack + Mobile + Geoespacial</span>
+          <article class="project-card project-featured case-study-card" id="fulgens">
+            <div class="case-header">
+              <div>
+                <div class="project-meta">
+                  <span class="tag tag-cyan">2025 – 2026 · Caso de Estudio Real</span>
+                  <span class="tag tag-emerald">Full-Stack · Android · Geoespacial · Datos</span>
+                </div>
+                <h3>Fulgens — Plataforma Integral de Control Operativo, Monitoreo y Turnos</h3>
+                <p>
+                  Sistema diseñado y construido de extremo a extremo para digitalizar operaciones en campo, control de desplazamientos geoespaciales, mallas masivas de turnos y reportería ejecutiva automatizada.
+                </p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-compact" id="openFulgensLightbox">
+                Ampliar capturas ⤢
+              </button>
             </div>
-            <h3>Fulgens — Plataforma Integral de Control Operativo, Monitoreo y Turnos</h3>
-            <p>
-              Sistema diseñado y construido de extremo a extremo para digitalizar operaciones de seguridad privada, control de desplazamientos, mallas masivas de turnos y reportería ejecutiva.
-            </p>
-            <ul class="bullet-list">
+
+            <div class="privacy-banner" role="note">
+              <span class="privacy-dot" aria-hidden="true"></span>
+              <span><strong>Privacidad Zero Trust:</strong> Capturas reales de la plataforma ejecutada en entorno local con datos demostrativos anonimizados para proteger la confidencialidad operativa.</span>
+            </div>
+
+            <div class="case-metrics">
+              <div class="case-metric">
+                <strong>4 Capas</strong>
+                <span>Web · API · Android · Python</span>
+              </div>
+              <div class="case-metric">
+                <strong>50+ Módulos</strong>
+                <span>Kotlin / Compose Offline-First</span>
+              </div>
+              <div class="case-metric">
+                <strong>Zero Trust</strong>
+                <span>CSRF · Rate Limit · Cifrado</span>
+              </div>
+              <div class="case-metric">
+                <strong>Auto-Reportes</strong>
+                <span>openpyxl · matplotlib · docx</span>
+              </div>
+            </div>
+
+            <div class="fulgens-gallery">
+              <div class="gallery-tabs" role="tablist" aria-label="Vistas de la plataforma Fulgens">
+                <button type="button" class="gallery-tab is-active" role="tab" aria-selected="true" data-slide="0">Mapa Geoespacial</button>
+                <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-slide="1">Malla de Turnos</button>
+                <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-slide="2">Constructor HSEQ</button>
+                <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-slide="3">Reportes Python</button>
+                <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-slide="4">Acceso Corporativo</button>
+              </div>
+
+              <figure class="gallery-stage">
+                <button type="button" class="gallery-frame-btn" id="galleryZoomTrigger" aria-label="Abrir captura actual en pantalla completa">
+                  <img
+                    id="fulgensMainImg"
+                    src="assets/fulgens/fulgens-mapa.webp"
+                    alt="Mapa geoespacial oscuro en Fulgens con geocerca cian y ruta GeoJSON sobre Bogotá (datos demostrativos)"
+                    width="1024"
+                    height="640"
+                    loading="eager"
+                    decoding="async"
+                  />
+                  <span class="gallery-zoom-hint">Clic para ampliar ⤢</span>
+                </button>
+                <figcaption class="gallery-caption" id="fulgensCaption">
+                  <strong id="fulgensCaptionTitle">Mapa Geoespacial en Tiempo Real (Deck.gl + MapLibre GL)</strong>
+                  <span id="fulgensCaptionText">Visualización de geocercas poligonales, estados operativos por puesto y trayectorias GeoJSON con selector de capas cartográficas.</span>
+                </figcaption>
+              </figure>
+
+              <div class="gallery-thumbs" aria-label="Miniaturas de capturas Fulgens">
+                <button type="button" class="gallery-thumb is-active" data-slide="0" aria-label="Ver Mapa Geoespacial">
+                  <img src="assets/fulgens/fulgens-mapa.webp" alt="Miniatura Mapa Geoespacial" loading="lazy" />
+                  <span>Mapa</span>
+                </button>
+                <button type="button" class="gallery-thumb" data-slide="1" aria-label="Ver Malla de Turnos">
+                  <img src="assets/fulgens/fulgens-turnos.webp" alt="Miniatura Malla de Turnos" loading="lazy" />
+                  <span>Turnos</span>
+                </button>
+                <button type="button" class="gallery-thumb" data-slide="2" aria-label="Ver Constructor HSEQ">
+                  <img src="assets/fulgens/fulgens-modulos.webp" alt="Miniatura Constructor HSEQ" loading="lazy" />
+                  <span>HSEQ</span>
+                </button>
+                <button type="button" class="gallery-thumb" data-slide="3" aria-label="Ver Reportes Python">
+                  <img src="assets/fulgens/fulgens-analytics.webp" alt="Miniatura Reportes Python" loading="lazy" />
+                  <span>Analytics</span>
+                </button>
+                <button type="button" class="gallery-thumb" data-slide="4" aria-label="Ver Acceso Corporativo">
+                  <img src="assets/fulgens/fulgens-login.webp" alt="Miniatura Acceso Corporativo" loading="lazy" />
+                  <span>Acceso</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="arch-section">
+              <div class="arch-head">
+                <span class="arch-kicker">Arquitectura End-to-End</span>
+                <h4>Cómo se conectan las 4 capas de Fulgens</h4>
+              </div>
+              <div class="arch-diagram" aria-label="Diagrama de arquitectura de 4 capas de Fulgens">
+                <div class="arch-node arch-cyan">
+                  <span class="arch-step">01 · Campo / Móvil</span>
+                  <strong>Android Nativo (Kotlin)</strong>
+                  <p>Jetpack Compose · Room Offline-First · WorkManager · Retrofit · FaceNet TFLite · GPS</p>
+                </div>
+                <div class="arch-arrow" aria-hidden="true">⇄</div>
+                <div class="arch-node arch-emerald">
+                  <span class="arch-step">02 · Core &amp; API</span>
+                  <strong>Backend Django 4.2 + DRF</strong>
+                  <p>PostgreSQL · Sesión/CSRF · Rate Limiting · Cifrado · MQTT Mosquitto · Docker / Nginx</p>
+                </div>
+                <div class="arch-arrow" aria-hidden="true">⇄</div>
+                <div class="arch-node arch-indigo">
+                  <span class="arch-step">03 · Consola Web</span>
+                  <strong>React 19 + Vite</strong>
+                  <p>Deck.gl · MapLibre GL · GeoJSON · Malla de Turnos · FormBuilder HSEQ · Excel (xlsx)</p>
+                </div>
+                <div class="arch-arrow" aria-hidden="true">→</div>
+                <div class="arch-node arch-amber">
+                  <span class="arch-step">04 · Inteligencia</span>
+                  <strong>Motor de Reportes Python</strong>
+                  <p>Conciliación automatizada · <code>openpyxl</code> · <code>matplotlib</code> · <code>python-docx</code></p>
+                </div>
+              </div>
+            </div>
+
+            <ul class="bullet-list case-bullets">
               <li><strong>Backend API:</strong> Python, Django 4.2, Django REST Framework, PostgreSQL, autenticación sesión/CSRF, rate limiting (<code>django-ratelimit</code>), cifrado de campos sensibles y telemetría MQTT.</li>
-              <li><strong>Frontend Web:</strong> React 19, Vite, Deck.gl y MapLibre GL para trayectorias GeoJSON, geocercas poligonales/circulares y carga masiva desde Excel (<code>xlsx</code>).</li>
+              <li><strong>Frontend Web:</strong> React 19, Vite, Deck.gl y MapLibre GL para trayectorias GeoJSON, geocercas poligonales/circulares, malla de turnos mensual y carga masiva desde Excel (<code>xlsx</code>).</li>
               <li><strong>App Android Nativa:</strong> Kotlin, Jetpack Compose (Material 3), arquitectura offline-first con Room y WorkManager, Retrofit, geolocalización, TensorFlow Lite y biometría.</li>
               <li><strong>Infraestructura y Analítica:</strong> Docker / Docker Compose, Gunicorn, Nginx y generación automatizada de informes ejecutivos en Python (<code>openpyxl</code>, <code>matplotlib</code>, <code>python-docx</code>).</li>
             </ul>
           </article>
 
-          <article class="project-card">
+          <article class="project-card project-secondary-wide">
             <div class="project-meta">
               <span class="tag tag-amber">2016 – 2026 · Multimedia &amp; I+D</span>
               <span class="tag">2D/3D · Motion · Audio</span>
@@ -310,6 +427,25 @@
       <span>Bogotá, Colombia · Trabajo 100% Remoto</span>
     </div>
   </footer>
+
+  <div class="lightbox" id="fulgensLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox="true"></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-toolbar">
+        <div>
+          <strong id="lightboxTitle">Vista ampliada — Fulgens</strong>
+          <span class="lightbox-counter" id="lightboxCounter">1 / 5</span>
+        </div>
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar vista ampliada">×</button>
+      </div>
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Imagen anterior">‹</button>
+        <img id="lightboxImg" src="assets/fulgens/fulgens-mapa.webp" alt="Captura ampliada de Fulgens" />
+        <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Siguiente imagen">›</button>
+      </div>
+      <p class="lightbox-desc" id="lightboxDesc"></p>
+    </div>
+  </div>
 
   <script type="module" src="/src/main.js"></script>
 </body>

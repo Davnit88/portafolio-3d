@@ -140,3 +140,132 @@ function initFromHash() {
 
 window.addEventListener("hashchange", initFromHash);
 initFromHash();
+
+/* ===== Galería Interactiva y Lightbox — Caso de Estudio Fulgens ===== */
+const FULGENS_SLIDES = [
+  {
+    src: "assets/fulgens/fulgens-mapa.webp",
+    alt: "Mapa geoespacial oscuro en Fulgens con geocerca cian y ruta GeoJSON sobre Bogotá (datos demostrativos)",
+    title: "Mapa Geoespacial en Tiempo Real (Deck.gl + MapLibre GL)",
+    desc: "Geocercas poligonales, estados operativos por puesto, selector de capas cartográficas y trayectorias GeoJSON (8 puntos de control demostrativos en Bogotá)."
+  },
+  {
+    src: "assets/fulgens/fulgens-turnos.webp",
+    alt: "Malla mensual de turnos en Fulgens con cuadrantes D, N, DESC y novedades (datos demostrativos)",
+    title: "Malla Masiva de Turnos y Conciliación Mensual",
+    desc: "Cuadrante interactivo de 30 días con proyección automática (+1M), códigos de novedad (INC, PER, VAC, RE), ingesta OCR, exportación a Excel y totales de pre-nómina."
+  },
+  {
+    src: "assets/fulgens/fulgens-modulos.webp",
+    alt: "Constructor visual de formularios HSEQ en Fulgens con trazabilidad de versiones (datos demostrativos)",
+    title: "Consola HSEQ & Constructor de Formularios Drag-and-Drop",
+    desc: "Diseño dinámico de formatos operativos sincronizados con la app móvil Android, control de cambios con trazabilidad ISO 9001 y validación de campos obligatorios."
+  },
+  {
+    src: "assets/fulgens/fulgens-analytics.webp",
+    alt: "Tablero ejecutivo generado con Python y matplotlib para control operativo (datos demostrativos)",
+    title: "Motor de Reportes Ejecutivos (Python · matplotlib · openpyxl · python-docx)",
+    desc: "Ejemplo ilustrativo de generación automatizada de KPIs, cumplimiento diario vs. programación, mix de novedades y comparativa de tiempos manuales vs. automatizados."
+  },
+  {
+    src: "assets/fulgens/fulgens-login.webp",
+    alt: "Pantalla corporativa de inicio de sesión de Central Fulgens",
+    title: "Acceso Corporativo y Seguridad Zero Trust",
+    desc: "Autenticación por sesión/CSRF, control de tasa (django-ratelimit), políticas de privacidad y cambio obligatorio de contraseña para roles operativos."
+  }
+];
+
+let currentFulgensIdx = 0;
+const fulgensMainImg = document.getElementById("fulgensMainImg");
+const fulgensCaptionTitle = document.getElementById("fulgensCaptionTitle");
+const fulgensCaptionText = document.getElementById("fulgensCaptionText");
+const galleryTabBtns = document.querySelectorAll(".gallery-tab");
+const galleryThumbBtns = document.querySelectorAll(".gallery-thumb");
+
+const lightboxEl = document.getElementById("fulgensLightbox");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxTitle = document.getElementById("lightboxTitle");
+const lightboxCounter = document.getElementById("lightboxCounter");
+const lightboxDesc = document.getElementById("lightboxDesc");
+const lightboxClose = document.getElementById("lightboxClose");
+const lightboxPrev = document.getElementById("lightboxPrev");
+const lightboxNext = document.getElementById("lightboxNext");
+const openLightboxBtn = document.getElementById("openFulgensLightbox");
+const zoomTriggerBtn = document.getElementById("galleryZoomTrigger");
+
+function setFulgensSlide(index) {
+  const total = FULGENS_SLIDES.length;
+  currentFulgensIdx = ((index % total) + total) % total;
+  const slide = FULGENS_SLIDES[currentFulgensIdx];
+
+  if (fulgensMainImg) {
+    fulgensMainImg.src = slide.src;
+    fulgensMainImg.alt = slide.alt;
+  }
+  if (fulgensCaptionTitle) fulgensCaptionTitle.textContent = slide.title;
+  if (fulgensCaptionText) fulgensCaptionText.textContent = slide.desc;
+
+  galleryTabBtns.forEach((btn) => {
+    const active = Number(btn.dataset.slide) === currentFulgensIdx;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-selected", String(active));
+  });
+  galleryThumbBtns.forEach((btn) => {
+    btn.classList.toggle("is-active", Number(btn.dataset.slide) === currentFulgensIdx);
+  });
+
+  if (lightboxEl && !lightboxEl.hidden) {
+    renderLightbox();
+  }
+}
+
+function renderLightbox() {
+  const slide = FULGENS_SLIDES[currentFulgensIdx];
+  if (lightboxImg) {
+    lightboxImg.src = slide.src;
+    lightboxImg.alt = slide.alt;
+  }
+  if (lightboxTitle) lightboxTitle.textContent = slide.title;
+  if (lightboxCounter) lightboxCounter.textContent = `${currentFulgensIdx + 1} / ${FULGENS_SLIDES.length}`;
+  if (lightboxDesc) lightboxDesc.textContent = slide.desc;
+}
+
+function openLightbox() {
+  if (!lightboxEl) return;
+  renderLightbox();
+  lightboxEl.hidden = false;
+  document.body.style.overflow = "hidden";
+  lightboxClose?.focus();
+}
+
+function closeLightbox() {
+  if (!lightboxEl) return;
+  lightboxEl.hidden = true;
+  document.body.style.overflow = "";
+}
+
+galleryTabBtns.forEach((btn) => {
+  btn.addEventListener("click", () => setFulgensSlide(Number(btn.dataset.slide)));
+});
+galleryThumbBtns.forEach((btn) => {
+  btn.addEventListener("click", () => setFulgensSlide(Number(btn.dataset.slide)));
+});
+
+openLightboxBtn?.addEventListener("click", openLightbox);
+zoomTriggerBtn?.addEventListener("click", openLightbox);
+lightboxClose?.addEventListener("click", closeLightbox);
+lightboxPrev?.addEventListener("click", () => setFulgensSlide(currentFulgensIdx - 1));
+lightboxNext?.addEventListener("click", () => setFulgensSlide(currentFulgensIdx + 1));
+
+lightboxEl?.addEventListener("click", (ev) => {
+  if (ev.target && ev.target.dataset && ev.target.dataset.closeLightbox === "true") {
+    closeLightbox();
+  }
+});
+
+document.addEventListener("keydown", (ev) => {
+  if (!lightboxEl || lightboxEl.hidden) return;
+  if (ev.key === "Escape") closeLightbox();
+  if (ev.key === "ArrowLeft") setFulgensSlide(currentFulgensIdx - 1);
+  if (ev.key === "ArrowRight") setFulgensSlide(currentFulgensIdx + 1);
+});
