@@ -1,3 +1,5 @@
+import { initAnalytics, trackEvent } from "./analytics.js";
+
 const PROFILES = {
   fullstack: {
     badge: "Perfil 01 · Software & Automatización",
@@ -108,6 +110,7 @@ function selectProfile(key, updateHash = false) {
 
   if (updateHash) {
     history.replaceState(null, "", `#${activeKey}`);
+    trackEvent(`event/profile/${activeKey}`, `Perfil: ${activeKey}`);
   }
 }
 
@@ -140,6 +143,7 @@ function initFromHash() {
 
 window.addEventListener("hashchange", initFromHash);
 initFromHash();
+initAnalytics();
 
 /* ===== Galería Interactiva y Lightbox — Caso de Estudio Fulgens ===== */
 const FULGENS_SLIDES = [
@@ -193,10 +197,13 @@ const lightboxNext = document.getElementById("lightboxNext");
 const openLightboxBtn = document.getElementById("openFulgensLightbox");
 const zoomTriggerBtn = document.getElementById("galleryZoomTrigger");
 
-function setFulgensSlide(index) {
+function setFulgensSlide(index, userTriggered = false) {
   const total = FULGENS_SLIDES.length;
   currentFulgensIdx = ((index % total) + total) % total;
   const slide = FULGENS_SLIDES[currentFulgensIdx];
+  if (userTriggered) {
+    trackEvent(`event/fulgens/slide-${currentFulgensIdx}`, `Fulgens slide ${currentFulgensIdx + 1}`);
+  }
 
   if (fulgensMainImg) {
     fulgensMainImg.src = slide.src;
@@ -236,6 +243,7 @@ function openLightbox() {
   lightboxEl.hidden = false;
   document.body.style.overflow = "hidden";
   lightboxClose?.focus();
+  trackEvent("event/fulgens/lightbox", "Lightbox Fulgens abierto");
 }
 
 function closeLightbox() {
@@ -245,17 +253,17 @@ function closeLightbox() {
 }
 
 galleryTabBtns.forEach((btn) => {
-  btn.addEventListener("click", () => setFulgensSlide(Number(btn.dataset.slide)));
+  btn.addEventListener("click", () => setFulgensSlide(Number(btn.dataset.slide), true));
 });
 galleryThumbBtns.forEach((btn) => {
-  btn.addEventListener("click", () => setFulgensSlide(Number(btn.dataset.slide)));
+  btn.addEventListener("click", () => setFulgensSlide(Number(btn.dataset.slide), true));
 });
 
 openLightboxBtn?.addEventListener("click", openLightbox);
 zoomTriggerBtn?.addEventListener("click", openLightbox);
 lightboxClose?.addEventListener("click", closeLightbox);
-lightboxPrev?.addEventListener("click", () => setFulgensSlide(currentFulgensIdx - 1));
-lightboxNext?.addEventListener("click", () => setFulgensSlide(currentFulgensIdx + 1));
+lightboxPrev?.addEventListener("click", () => setFulgensSlide(currentFulgensIdx - 1, true));
+lightboxNext?.addEventListener("click", () => setFulgensSlide(currentFulgensIdx + 1, true));
 
 lightboxEl?.addEventListener("click", (ev) => {
   if (ev.target && ev.target.dataset && ev.target.dataset.closeLightbox === "true") {
