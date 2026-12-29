@@ -1,4 +1,5 @@
 import { initAnalytics, trackEvent } from "./analytics.js";
+import { initMotion } from "./motion.js";
 
 const PROFILES = {
   fullstack: {
@@ -16,8 +17,9 @@ const PROFILES = {
     ],
     skills: [
       "Python", "Django", "Django REST Framework", "PostgreSQL", "React 19", "Vite",
-      "JavaScript", "Kotlin", "Jetpack Compose", "Android", "Deck.gl", "MapLibre GL",
-      "GeoJSON", "Docker", "Nginx", "MQTT", "Git", "Buenas prácticas OWASP"
+      "JavaScript", "Three.js / WebGL", "Shaders GLSL", "Kotlin", "Jetpack Compose",
+      "Android", "Deck.gl", "MapLibre GL", "GeoJSON", "Docker", "Nginx", "MQTT",
+      "IA Aplicada (MCP / LLMs)", "Git", "Buenas prácticas OWASP"
     ]
   },
   controller: {
@@ -37,7 +39,7 @@ const PROFILES = {
       "Control de Gestión", "Conciliación Nómina vs. Facturación", "Estados de Resultados",
       "Flujos de Caja", "Control de Utilidades", "Viáticos y Anticipos", "Auditoría de Inventarios",
       "Gestión Contractual UNP", "Python (Datos y Reportes)", "Excel Avanzado", "SQL / PostgreSQL",
-      "Automatización de Informes"
+      "Automatización de Informes", "IA Aplicada (Automatización)"
     ]
   },
   creative: {
@@ -55,9 +57,11 @@ const PROFILES = {
     ],
     skills: [
       "Adobe After Effects (Certiport)", "Blender", "AutoRigPro", "Autodesk Maya",
-      "ZBrush", "Toon Boom Harmony", "Grease Pencil v3", "Unity", "Motion Graphics 2D/3D",
-      "VFX y Composición", "Realidad Aumentada en vivo", "Bitwig Studio", "MuseScore 4",
-      "Diseño Sonoro (SFX)", "Python (Blender API - prototipos)"
+      "ZBrush", "Toon Boom Harmony", "Grease Pencil v3", "Unity", "Three.js / WebGL",
+      "Shaders GLSL", "Motion Graphics 2D/3D", "VFX y Composición",
+      "Realidad Aumentada en vivo", "Bitwig Studio", "MuseScore 4",
+      "Diseño Sonoro (SFX)", "IA Generativa (ComfyUI / LLMs)",
+      "Python (Blender API - prototipos)"
     ]
   }
 };
@@ -73,10 +77,27 @@ const panelBullets = document.getElementById("panelBullets");
 const panelChips = document.getElementById("panelChips");
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
+const scene3dBackdrop = document.getElementById("scene3dBackdrop");
+const hero3dViewport = document.getElementById("hero3dViewport");
+const hero3dProfileBtns = document.querySelectorAll("[data-hero3d-profile]");
+const hero3dPauseBtn = document.getElementById("hero3dPauseBtn");
+
+let activeProfileKey = "fullstack";
+let hero3dController = null;
+const motionController = initMotion();
+
+function syncHero3DPills(activeKey) {
+  hero3dProfileBtns.forEach((btn) => {
+    const selected = btn.dataset.hero3dProfile === activeKey;
+    btn.classList.toggle("is-active", selected);
+    btn.setAttribute("aria-pressed", String(selected));
+  });
+}
 
 function selectProfile(key, updateHash = false) {
   const data = PROFILES[key] || PROFILES.fullstack;
   const activeKey = PROFILES[key] ? key : "fullstack";
+  activeProfileKey = activeKey;
 
   panel.setAttribute("data-accent", activeKey);
   panelBadge.textContent = data.badge;
@@ -107,6 +128,14 @@ function selectProfile(key, updateHash = false) {
     btn.classList.toggle("is-active", selected);
     btn.setAttribute("aria-selected", String(selected));
   });
+
+  document.body.dataset.theme = activeKey;
+  syncHero3DPills(activeKey);
+  hero3dController?.setProfile(activeKey);
+  motionController?.setAccent(activeKey);
+  if (hero3dController) {
+    motionController?.animateProfileSwap(panel);
+  }
 
   if (updateHash) {
     history.replaceState(null, "", `#${activeKey}`);
@@ -144,6 +173,55 @@ function initFromHash() {
 window.addEventListener("hashchange", initFromHash);
 initFromHash();
 initAnalytics();
+
+hero3dProfileBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const key = btn.dataset.hero3dProfile;
+    selectProfile(key, false);
+    trackEvent(`event/3d/profile-${key}`, `3D perfil: ${key}`);
+  });
+});
+
+function mountHero3D() {
+  if (!scene3dBackdrop) return;
+  import("./hero3d.js")
+    .then(({ initHero3D }) => {
+      hero3dController = initHero3D({
+        container: scene3dBackdrop,
+        dragTarget: hero3dViewport,
+        onInteract: () => trackEvent("event/3d/interact", "Interacción 3D Hero"),
+        onProfileCycle: (nextKey) => selectProfile(nextKey, false)
+      });
+      if (!hero3dController) {
+        if (hero3dPauseBtn) hero3dPauseBtn.hidden = true;
+        return;
+      }
+      hero3dController.setProfile(activeProfileKey);
+      if (hero3dPauseBtn) {
+        const renderPauseBtn = (paused) => {
+          hero3dPauseBtn.setAttribute("aria-pressed", String(paused));
+          const svg = paused
+            ? '<polygon points="6 4 20 12 6 20 6 4"/>'
+            : '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+          const label = paused ? "Reanudar 3D" : "Pausar 3D";
+          hero3dPauseBtn.innerHTML = `<svg class="ui-icon ui-icon-sm" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg}</svg><span>${label}</span>`;
+        };
+        renderPauseBtn(hero3dController.isPaused());
+        hero3dPauseBtn.addEventListener("click", () => {
+          renderPauseBtn(hero3dController.togglePause());
+        });
+      }
+    })
+    .catch(() => {
+      if (hero3dPauseBtn) hero3dPauseBtn.hidden = true;
+    });
+}
+
+if ("requestIdleCallback" in window) {
+  window.requestIdleCallback(mountHero3D, { timeout: 600 });
+} else {
+  window.setTimeout(mountHero3D, 0);
+}
 
 /* ===== Galería Interactiva y Lightbox — Caso de Estudio Fulgens ===== */
 const FULGENS_SLIDES = [
